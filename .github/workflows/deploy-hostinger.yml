@@ -39,11 +39,18 @@ jobs:
           DirectoryIndex index.html
 
           RewriteEngine On
+
+          # Each rule sends visitors straight to the final canonical URL in one 301 hop.
+          RewriteRule ^impact/?$ https://alfablueme.com/approach/ [R=301,L]
+          RewriteRule ^sponsor/?$ https://alfablueme.com/how-sponsorship-works/ [R=301,L]
+
+          # Page paths without a trailing slash (and not files) -> https, no www, with slash.
+          RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]+$
+          RewriteRule ^(.+[^/])$ https://alfablueme.com/$1/ [R=301,L]
+
+          # www -> bare domain (path already canonical).
           RewriteCond %{HTTP_HOST} ^www\.alfablueme\.com$ [NC]
           RewriteRule ^(.*)$ https://alfablueme.com/$1 [R=301,L]
-
-          RedirectMatch 301 ^/impact/?$ /approach
-          RedirectMatch 301 ^/sponsor/?$ /how-sponsorship-works
           EOF
 
       - name: Publish built website to Hostinger branch

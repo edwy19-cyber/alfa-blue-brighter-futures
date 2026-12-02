@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
     const seoTitle = "ALFA BLUE | Digital & Financial Literacy Experts";
     const seoDescription = "ALFA BLUE develops international partnerships to expand AI, coding, digital and financial literacy education for K–12 students.";
     return {
-      links: [{ rel: "canonical", href: "https://alfablueme.com/" }],
+      links: head.links,
       meta: head.meta.map((m) => ("title" in m ? { title: seoTitle } : "name" in m && m.name === "description" ? { ...m, content: seoDescription } : m)).map((m) => {
         const key = ("property" in m ? m.property : "name" in m ? m.name : undefined) as string | undefined;
         return key && key in overrides ? { ...m, content: overrides[key] } : m;
@@ -57,7 +57,7 @@ function Index() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="brand"><a href="#initiatives">Explore Our Initiatives</a></Button>
-              <Button asChild size="lg" variant="outline-light" className="rounded-sm"><Link to="/contact">Collaborate With Us</Link></Button>
+              <Button asChild size="lg" variant="outline-light" className="rounded-sm"><Link to="/contact/">Collaborate With Us</Link></Button>
             </div>
           </div>
           <div className="relative">
@@ -93,8 +93,8 @@ function Index() {
           <SectionHead eyebrow="Two initiatives" title="Essential skills for the 21st century" />
           <div className="mt-14 space-y-16">
             {[
-              { img: coding, alt: "Students learning to code on laptops in a classroom", to: "/ai-coding-literacy" as const, tag: "Partnership model", title: "AI, Computer Coding & Digital Literacy", text: "Facilitating international partnerships that bring high-quality AI, coding and digital literacy education to school-age students, working with international curriculum providers.", note: "In partnership with Logiscool, an international coding and digital-literacy school network whose curriculum and learning platform are certified for pedagogical quality by Education Alliance Finland." },
-              { img: finance, alt: "Students in a financial literacy lesson", to: "/financial-literacy" as const, tag: "ALFA BLUE initiative", title: "Financial Literacy for Life", text: "An ALFA BLUE educational initiative introducing age-appropriate money management, saving, budgeting, investing fundamentals and long-term planning to school students." },
+              { img: coding, alt: "Students learning to code on laptops in a classroom", to: "/ai-coding-literacy/" as const, tag: "Partnership model", title: "AI, Computer Coding & Digital Literacy", text: "Facilitating international partnerships that bring high-quality AI, coding and digital literacy education to school-age students, working with international curriculum providers.", note: "In partnership with Logiscool, an international coding and digital-literacy school network whose curriculum and learning platform are certified for pedagogical quality by Education Alliance Finland." },
+              { img: finance, alt: "Students in a financial literacy lesson", to: "/financial-literacy/" as const, tag: "ALFA BLUE initiative", title: "Financial Literacy for Life", text: "An ALFA BLUE educational initiative introducing age-appropriate money management, saving, budgeting, investing fundamentals and long-term planning to school students." },
             ].map((p, i) => (
               <article key={p.to} className="group grid items-center gap-10 md:grid-cols-2">
                 <div className={i % 2 === 0 ? "md:order-2" : ""}>

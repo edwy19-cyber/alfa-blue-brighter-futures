@@ -103,7 +103,7 @@ function Page() {
             </p>
           </div>
           <Button asChild size="lg">
-            <Link to="/contact" search={{ type: SPONSORSHIP_ENQUIRY_TYPE }}>
+            <Link to="/contact/" search={{ type: SPONSORSHIP_ENQUIRY_TYPE }}>
               Explore a sponsorship opportunity
             </Link>
           </Button>

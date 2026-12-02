@@ -17,8 +17,11 @@ const SECTION_PARENTS: Record<string, string> = {
 const TABS = NAV.slice(1, 5);
 
 function isActiveTab(tabTo: string, pathname: string) {
-  if (pathname === tabTo) return true;
-  return SECTION_PARENTS[pathname] === tabTo;
+  const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+  const path = strip(pathname);
+  const tab = strip(tabTo);
+  if (path === tab) return true;
+  return SECTION_PARENTS[path] === tab;
 }
 
 export function SiteHeader() {
@@ -49,7 +52,7 @@ export function SiteHeader() {
             );
           })}
           <Button asChild variant="default" size="sm" className="ml-2 rounded-sm px-4">
-            <Link to="/contact">Collaborate With Us</Link>
+            <Link to="/contact/">Collaborate With Us</Link>
           </Button>
         </nav>
         <button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>

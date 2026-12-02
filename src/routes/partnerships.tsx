@@ -65,9 +65,9 @@ function Page() {
         <div className="container-x flex flex-col gap-4 py-8 md:flex-row md:items-center md:gap-6">
           <p className="eyebrow shrink-0">Learn more</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="outline" className="rounded-sm"><Link to="/approach">Our Approach</Link></Button>
-            <Button asChild variant="outline" className="rounded-sm"><Link to="/how-sponsorship-works">How Sponsorship Works</Link></Button>
-            <Button asChild variant="outline" className="rounded-sm"><Link to="/safeguarding">Safeguarding</Link></Button>
+            <Button asChild variant="outline" className="rounded-sm"><Link to="/approach/">Our Approach</Link></Button>
+            <Button asChild variant="outline" className="rounded-sm"><Link to="/how-sponsorship-works/">How Sponsorship Works</Link></Button>
+            <Button asChild variant="outline" className="rounded-sm"><Link to="/safeguarding/">Safeguarding</Link></Button>
           </div>
         </div>
       </section>
@@ -85,7 +85,7 @@ function Page() {
             ))}
           </div>
           <div className="mt-10">
-            <Button asChild size="lg"><Link to="/contact">Contact us</Link></Button>
+            <Button asChild size="lg"><Link to="/contact/">Contact us</Link></Button>
           </div>
         </div>
       </section>

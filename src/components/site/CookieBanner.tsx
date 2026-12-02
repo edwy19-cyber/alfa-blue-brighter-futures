@@ -58,7 +58,7 @@ export function CookieBanner() {
         <p className="max-w-3xl text-sm">
           We use strictly necessary cookies to run this website and, with your consent, analytics cookies to understand
           how it is used. You can change your choice at any time.{" "}
-          <Link to="/privacy" className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+          <Link to="/privacy/" className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
             Privacy Statement
           </Link>
         </p>

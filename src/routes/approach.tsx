@@ -154,7 +154,7 @@ function Page() {
               </p>
             </div>
             <Button asChild size="lg">
-              <Link to="/contact">Discuss a programme</Link>
+              <Link to="/contact/">Discuss a programme</Link>
             </Button>
           </div>
         </div>

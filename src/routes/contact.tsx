@@ -116,7 +116,7 @@ function Page() {
               <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="privacyConsent" className="mt-1 accent-primary" /> I agree that ALFA BLUE may use these details solely to respond to this enquiry. *</label>
               <p className="text-xs text-muted-foreground">
                 Privacy notice: we collect only the details above to reply to your enquiry. We do not collect student data and do not share your information with third parties for marketing. See our{" "}
-                <Link to="/privacy" className="font-medium text-primary underline-offset-4 hover:underline">Privacy Statement</Link> for full details.
+                <Link to="/privacy/" className="font-medium text-primary underline-offset-4 hover:underline">Privacy Statement</Link> for full details.
               </p>
               <Button type="submit" size="lg" disabled={sending}>{sending ? "Sending…" : "Send enquiry"}</Button>
             </form>

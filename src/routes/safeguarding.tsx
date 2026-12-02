@@ -109,7 +109,7 @@ function Page() {
                 </Button>
               ) : (
                 <Button asChild size="lg" variant="outline" className="rounded-sm">
-                  <Link to="/contact">Available on request</Link>
+                  <Link to="/contact/">Available on request</Link>
                 </Button>
               )}
             </div>

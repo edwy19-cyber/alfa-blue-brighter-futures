@@ -34,3 +34,4 @@ use the editor.
 - Shared header and footer logos use user-requested static paths under `public/images`; retain original bytes and proportions to preserve the supplied artwork.
 - Uploaded policy downloads use Lovable Assets pointers to preserve supplied PDF bytes without adding binaries to the repository.
 - Site images and downloads live as real files under `public/images` and `public/docs`, never as hosted `.asset.json` pointers, so external builds (GitHub/Hostinger) contain every file.
+- Public URLs are canonical with a trailing slash (router `trailingSlash: "always"`, `canonicalUrl()` in site content, Hostinger `.htaccess` single-hop 301s, static `public/sitemap.xml`); keep all four in sync so Google sees one URL per page.
