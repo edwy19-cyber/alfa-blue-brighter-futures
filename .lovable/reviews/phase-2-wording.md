@@ -110,5 +110,5 @@ Needs assessment → Programme design → Funding (sponsor to NGO, directly) →
 - **WebSite data**, and Home → page breadcrumbs on inner pages.
 - **Heading order fixed with the same appearance:** for example, "The digital learning gap" and "What the research shows" become correctly nested.
 
-## Open question
-- **Africa / MENA:** should the pages mention it (see the question card)?
+## Regions
+- No regions are named. The wording stays international, as you chose.
