@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CtaBand, NumberedList, PageHero, SectionHead } from "@/components/site/Blocks";
+import { CtaBand, Faq, InlineLink, LabelledList, NumberedList, PageCta, PageHero, SectionHead, TextBlock } from "@/components/site/Blocks";
 import { pageHead } from "@/content/site";
 
 export const Route = createFileRoute("/ai-coding-literacy")({
   head: () =>
     pageHead(
-      "AI, Computer Coding & Digital Literacy",
-      "In partnership with Logiscool, ALFA BLUE brings EAF-certified AI, coding and digital literacy education to school-age students through NGO, school and sponsor partnerships.", "/ai-coding-literacy"
+      "K-12 AI & Coding Literacy Programs",
+      "ALFA BLUE develops K–12 AI, coding and digital literacy education partnerships with schools, NGOs and sponsors to expand learning opportunities.", "/ai-coding-literacy"
     ),
   component: Page,
 });
@@ -54,10 +54,18 @@ const delivery = [
   { title: "Online and blended learning", text: "Live online classes and blended formats extend programmes to rural and remote areas where specialist teachers are scarce." },
 ];
 
+const pathways = [
+  { title: "Primary (approx. ages 6-10)", text: "visual block coding, logical thinking and a first look at how computers and AI work." },
+  { title: "Middle school (approx. ages 10-14)", text: "\"mix mode\", with blocks and real code side by side, plus game and app projects and an introduction to AI concepts." },
+  { title: "Secondary (approx. ages 14-18)", text: "text-based programming in languages such as Python and C#, AI literacy and responsible use of technology." },
+];
+
 function Page() {
   return (
     <>
-      <PageHero eyebrow="Initiative 01" title="AI, computer coding and digital literacy for every student" intro="Digital skills increasingly shape access to opportunity. We help make high-quality learning available to students who would otherwise be left out." />
+      <PageHero eyebrow="Initiative 01" title="AI, computer coding and digital literacy for every student" intro="Digital skills increasingly shape access to opportunity. We help make high-quality learning available to students who would otherwise be left out.">
+        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/75">ALFA BLUE develops AI, coding and digital literacy programme opportunities for K–12 students. We work with international curriculum providers, NGOs, schools and sponsors. Our focus is on communities where access to quality computer science education is limited. Delivery partners and their educators run the programmes locally, and ALFA BLUE designs and coordinates the partnership.</p>
+      </PageHero>
 
       <section className="section pb-10 md:pb-14">
         <div className="container-x">
@@ -140,6 +148,37 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <TextBlock eyebrow="Pathways" title="Learning pathways for every age group" className="border-t border-border">
+        <LabelledList items={pathways} />
+        <p className="mt-6 text-sm text-muted-foreground">Age ranges are indicative and adapted to each partner's context.</p>
+      </TextBlock>
+
+      <TextBlock eyebrow="Quality" title="Quality, teacher preparation and scale" className="bg-secondary">
+        <p className="mt-8 text-muted-foreground">Programmes use the Logiscool curriculum and Scoolcode platform described above. Educator training is arranged through the curriculum provider and delivery partners, so local teachers are prepared before classes begin. The model is designed to scale from a single school to a multi-site programme. Safeguarding requirements apply at every stage (<InlineLink to="/safeguarding/">Safeguarding</InlineLink>).</p>
+      </TextBlock>
+
+      <TextBlock eyebrow="Partnership" title="Ways to collaborate">
+        <LabelledList items={[
+          { title: "NGOs", text: "deliver the programme locally with authorised educators." },
+          { title: "Schools and education authorities", text: "host programmes and integrate them into the timetable or after-school offer." },
+          { title: "Companies and foundations", text: <>fund an NGO delivery partner directly through CSR or philanthropy (<InlineLink to="/how-sponsorship-works/">How Sponsorship Works</InlineLink>).</> },
+        ]} />
+      </TextBlock>
+
+      <Faq items={[
+        { q: "Does ALFA BLUE teach students directly?", a: "No. Programmes are delivered by NGO and school partners. ALFA BLUE designs and coordinates the partnership." },
+        { q: "Which ages are covered?", a: "K–12, from primary through secondary, with pathways adapted to each age group." },
+        { q: "What does a delivery partner need?", a: "Access to devices and internet, educators available for training, and its own safeguarding policy that meets our minimum standards." },
+        { q: "How is a programme funded?", a: "Sponsors fund the NGO delivery partner directly. ALFA BLUE does not receive or manage funds." },
+        { q: "Can the programme work in our country?", a: "Get in touch. We assess local needs, language and infrastructure before proposing a pathway." },
+      ]} />
+
+      <PageCta label="Discuss an AI Education Partnership" links={[
+        { to: "/financial-literacy/", label: "Financial Literacy" },
+        { to: "/approach/", label: "Our Approach" },
+        { to: "/partnerships/", label: "Partnerships & Impact" },
+      ]} />
 
       <CtaBand />
     </>

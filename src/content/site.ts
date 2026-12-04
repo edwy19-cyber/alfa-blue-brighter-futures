@@ -24,9 +24,69 @@ export function canonicalUrl(path = "/") {
   return clean ? `${SITE_URL}/${clean}/` : `${SITE_URL}/`;
 }
 
+/** Organization + WebSite structured data, output once site-wide from the root route. */
+export function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "ALFA BLUE",
+        legalName: LEGAL_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/images/alfa-blue-header-logo.png`,
+        email: "ReachUs@alfablueme.com",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: REGISTERED_ADDRESS[0],
+          addressLocality: "Lewes",
+          addressRegion: "DE",
+          postalCode: "19958",
+          addressCountry: "US",
+        },
+        location: {
+          "@type": "Place",
+          name: "Egypt office",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: EGYPT_OFFICE_ADDRESS[0],
+            addressLocality: "Nasr City, Cairo",
+            addressCountry: "EG",
+          },
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "ALFA BLUE",
+        url: `${SITE_URL}/`,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+}
+
 export function pageHead(title: string, description: string, path = "/") {
   const full = `${title} | ALFA BLUE`;
+  const crumbs =
+    canonicalUrl(path) === canonicalUrl("/")
+      ? []
+      : [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+                { "@type": "ListItem", position: 2, name: title, item: canonicalUrl(path) },
+              ],
+            }),
+          },
+        ];
   return {
+    scripts: crumbs,
     links: [{ rel: "canonical", href: canonicalUrl(path) }],
     meta: [
       { title: full },

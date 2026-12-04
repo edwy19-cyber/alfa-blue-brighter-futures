@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { CtaBand, NumberedList, SectionHead } from "@/components/site/Blocks";
+import { CtaBand, Faq, LabelledList, NumberedList, PageCta, SectionHead, TextBlock } from "@/components/site/Blocks";
 import { pageHead } from "@/content/site";
 
 export const Route = createFileRoute("/partnerships")({
   head: () =>
     pageHead(
-      "Partnerships & Impact",
-      "How ALFA BLUE proposes to work with NGOs, foundations, sponsors and schools, from needs assessment to programme delivery and partner reporting.", "/partnerships"
+      "Education Partnerships for NGOs & Sponsors",
+      "Partner with ALFA BLUE to develop AI, coding and financial literacy initiatives through collaboration with NGOs, foundations, schools and sponsors.", "/partnerships"
     ),
   component: Page,
 });
@@ -71,6 +71,20 @@ function Page() {
           </div>
         </div>
       </section>
+      <TextBlock eyebrow="Our role" title="Our role">
+        <p className="mt-8 text-muted-foreground">ALFA BLUE is a commercially operated company. We develop programme opportunities, match curriculum providers with NGOs and schools, and structure partnerships so they are workable on the ground. We do not deliver programmes to students and we do not handle sponsorship funds.</p>
+      </TextBlock>
+
+      <TextBlock eyebrow="Contributions" title="What each partner contributes" className="bg-secondary">
+        <LabelledList items={[
+          { title: "Curriculum providers", text: "certified content, platforms and educator training." },
+          { title: "NGOs", text: "local delivery with authorised educators and their own safeguarding." },
+          { title: "Schools", text: "students, facilities and timetable integration." },
+          { title: "Sponsors and foundations", text: "direct funding of NGO delivery partners." },
+          { title: "ALFA BLUE", text: "programme design, partner identification and coordination." },
+        ]} />
+      </TextBlock>
+
       <section className="section">
         <div className="container-x">
           <SectionHead eyebrow="Who we work with" title="Partners we seek" />
@@ -92,6 +106,7 @@ function Page() {
       <section className="section bg-secondary pb-10">
         <div className="container-x">
           <SectionHead eyebrow="Proposed pathway" title="From needs assessment to local delivery" />
+          <p className="mt-8 font-medium">Needs assessment → Programme design → Funding (sponsor to NGO, directly) → Local delivery</p>
           <div className="mt-14"><NumberedList items={pathway} /></div>
           <div className="mt-12 border border-border bg-card p-8 md:p-10">
             <h3 className="text-2xl">In cooperation with an AI learning-analytics partner</h3>
@@ -104,6 +119,18 @@ function Page() {
           </div>
         </div>
       </section>
+      <TextBlock eyebrow="Trust" title="Safeguarding, quality and transparency">
+        <p className="mt-8 text-muted-foreground">Every delivery partner must have a safeguarding policy that meets our minimum standards. Sponsors fund delivery partners directly, so the money never passes through ALFA BLUE. Partners report on their programmes directly to their own sponsors.</p>
+      </TextBlock>
+
+      <Faq items={[
+        { q: "Is ALFA BLUE a charity?", a: "No. It is a commercially operated company." },
+        { q: "Do sponsors pay ALFA BLUE?", a: "Sponsorship funds go directly to the NGO delivery partner." },
+        { q: "How do we start?", a: "Contact us with your goals, region and target age group." },
+      ]} />
+
+      <PageCta label="Discuss a Collaboration" />
+
       <CtaBand className="pt-10" />
     </>
   );

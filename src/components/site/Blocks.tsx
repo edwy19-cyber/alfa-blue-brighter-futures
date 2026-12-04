@@ -56,3 +56,70 @@ export function NumberedList({ items }: { items: { title: string; text: string }
     </ol>
   );
 }
+
+export type Item = { title: string; text: ReactNode };
+
+export function LabelledList({ items }: { items: Item[] }) {
+  return (
+    <ul className="mt-8 divide-y divide-border border-y border-border">
+      {items.map((it) => (
+        <li key={it.title} className="py-5 text-muted-foreground">
+          <span className="font-semibold text-foreground">{it.title}:</span> {it.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TextBlock({ eyebrow, title, children, className = "" }: { eyebrow: string; title: string; children: ReactNode; className?: string }) {
+  return (
+    <section className={`section ${className}`}>
+      <div className="container-x">
+        <SectionHead eyebrow={eyebrow} title={title} />
+        <div className="max-w-3xl">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
+  return (
+    <section className="section border-t border-border">
+      <div className="container-x">
+        <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
+        <dl className="mt-10 max-w-3xl divide-y divide-border border-y border-border">
+          {items.map((it) => (
+            <div key={it.q} className="py-6">
+              <dt className="font-semibold">{it.q}</dt>
+              <dd className="mt-2 text-muted-foreground">{it.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+type SiteLink = "/ai-coding-literacy/" | "/financial-literacy/" | "/partnerships/" | "/approach/" | "/how-sponsorship-works/" | "/safeguarding/";
+
+export function PageCta({ label, links = [] }: { label: string; links?: { to: SiteLink; label: string }[] }) {
+  return (
+    <section className="border-t border-border bg-secondary">
+      <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+        <Button asChild size="lg"><Link to="/contact/">{label}</Link></Button>
+        {links.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="eyebrow shrink-0">Related</p>
+            {links.map((l) => (
+              <Button key={l.to} asChild variant="outline" className="rounded-sm"><Link to={l.to}>{l.label}</Link></Button>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function InlineLink({ to, children }: { to: SiteLink; children: ReactNode }) {
+  return <Link to={to} className="font-medium text-primary underline underline-offset-4">{children}</Link>;
+}

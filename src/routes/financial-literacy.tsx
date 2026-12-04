@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment } from "react";
 import literacyStudents from "@/assets/financial-literacy-students.jpg";
-import { CtaBand, PageHero, SectionHead } from "@/components/site/Blocks";
+import { CtaBand, Faq, InlineLink, LabelledList, PageCta, PageHero, SectionHead, TextBlock } from "@/components/site/Blocks";
 import { pageHead } from "@/content/site";
 
 export const Route = createFileRoute("/financial-literacy")({
   head: () =>
     pageHead(
-      "Financial Literacy for Life",
-      "Financial Literacy for Life is an ALFA BLUE educational initiative bringing age-appropriate money management, saving, investing and planning skills to school students.", "/financial-literacy"
+      "Youth Financial Literacy Education Programs",
+      "Explore ALFA BLUE's financial literacy education initiatives covering saving, budgeting, borrowing and responsible financial decision-making.", "/financial-literacy"
     ),
   component: Page,
 });
@@ -304,10 +304,14 @@ function Page() {
         </div>
       </section>
 
+      <TextBlock eyebrow="Objectives" title="Programme objectives">
+        <p className="mt-8 text-muted-foreground">The goal is for students to leave school able to budget, save, borrow responsibly and understand basic investment concepts. Financial literacy is the mission, and financial inclusion is its long-term outcome. Learning follows the five-stage pathway below, from early primary to the final years of secondary school.</p>
+      </TextBlock>
+
       <section className="section bg-secondary">
         <div className="container-x">
           <div className="max-w-3xl border border-border bg-card p-8 md:p-10">
-            <h3 className="text-2xl md:text-3xl">A state-of-the-art programme for every stage of K-12</h3>
+            <h2 className="text-2xl md:text-3xl">A state-of-the-art programme for every stage of K-12</h2>
             <p className="mt-4 text-muted-foreground">
               ALFA BLUE is developing a state-of-the-art financial literacy programme that grows with each student from the early primary years to the end of secondary school. It is designed for every student, whatever career path they later choose, because everyone will earn, spend, save, borrow and plan for the future. Each stage builds on the last, using age-appropriate, hands-on and game-based learning adapted to the local country and currency.
             </p>
@@ -347,6 +351,37 @@ function Page() {
           </p>
         </div>
       </section>
+
+      <TextBlock eyebrow="Stakeholders" title="Who benefits">
+        <LabelledList items={[
+          { title: "Schools", text: "a structured, age-appropriate curriculum that complements existing subjects." },
+          { title: "NGOs", text: "a ready framework to add to community and youth programmes." },
+          { title: "Banks and financial institutions", text: "a way to support financial education as part of their CSR commitments." },
+          { title: "Corporate sponsors and foundations", text: "a clear, education-focused programme to fund through an NGO partner." },
+        ]} />
+      </TextBlock>
+
+      <TextBlock eyebrow="Delivery" title="Implementation models" className="bg-secondary">
+        <LabelledList items={[
+          { title: "In-school", text: "taught within the timetable by trained teachers. Needs school approval and teacher time." },
+          { title: "After-school or community", text: "delivered by an NGO partner. Needs a venue, facilitators and a safeguarding policy." },
+          { title: "Blended", text: "classroom sessions combined with digital activities. Needs device access." },
+        ]} />
+        <p className="mt-6 text-sm text-muted-foreground">This is an educational programme. It does not provide personal financial or investment advice.</p>
+      </TextBlock>
+
+      <Faq items={[
+        { q: "Is this financial advice?", a: "No. It teaches general concepts and decision-making skills." },
+        { q: "Which ages are covered?", a: "All K–12 stages, with examples adapted to the local country and currency." },
+        { q: "Who delivers the lessons?", a: "Schools and NGO partners. ALFA BLUE designs and coordinates." },
+        { q: "How can a company support it?", a: <>By funding an NGO delivery partner directly (<InlineLink to="/how-sponsorship-works/">How Sponsorship Works</InlineLink>).</> },
+      ]} />
+
+      <PageCta label="Explore Financial Literacy Partnerships" links={[
+        { to: "/ai-coding-literacy/", label: "AI & Coding Literacy" },
+        { to: "/partnerships/", label: "Partnerships & Impact" },
+        { to: "/how-sponsorship-works/", label: "How Sponsorship Works" },
+      ]} />
 
       <CtaBand title="Bring financial literacy to your students" text="We welcome conversations with schools, education and finance professionals, and sponsors." />
     </>
