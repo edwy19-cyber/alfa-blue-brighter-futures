@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { curriculumStrands, financialStages, gradeBands } from "@/content/financial-framework";
 import { frameworkRequestSchema, sendFrameworkRequest } from "@/lib/enquiry";
 
@@ -24,7 +24,16 @@ describe("framework summary requests", () => {
   it("rejects invalid email addresses", () => expect(frameworkRequestSchema.safeParse({ ...request, email: "invalid" }).success).toBe(false));
   it("requires a name", () => expect(frameworkRequestSchema.safeParse({ ...request, name: "" }).success).toBe(false));
   it("requires an organisation", () => expect(frameworkRequestSchema.safeParse({ ...request, organisation: "" }).success).toBe(false));
-  it("does not report successful delivery when Formspree is unconfigured", async () => {
-    await expect(sendFrameworkRequest(frameworkRequestSchema.parse(request))).rejects.toThrow("Formspree form ID not set");
+  it("sends framework requests to the configured Formspree form", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null, { status: 200 }));
+    try {
+      await sendFrameworkRequest(frameworkRequestSchema.parse(request));
+      expect(fetchMock).toHaveBeenCalledWith(
+        "https://formspree.io/f/xyejyeqg",
+        expect.objectContaining({ method: "POST" }),
+      );
+    } finally {
+      fetchMock.mockRestore();
+    }
   });
 });
