@@ -3,12 +3,14 @@ import { Fragment } from "react";
 import literacyStudents from "@/assets/financial-literacy-students.jpg";
 import { CtaBand, Faq, InlineLink, LabelledList, PageCta, PageHero, SectionHead, TextBlock } from "@/components/site/Blocks";
 import { pageHead } from "@/content/site";
+import { CurriculumFramework } from "@/components/site/CurriculumFramework";
+import { financialStages } from "@/content/financial-framework";
 
 export const Route = createFileRoute("/financial-literacy")({
   head: () =>
     pageHead(
       "Youth Financial Literacy Education Programs",
-      "Explore ALFA BLUE's financial literacy education initiatives covering saving, budgeting, borrowing and responsible financial decision-making.", "/financial-literacy"
+      "Financial Literacy for Life: a K–12 financial literacy curriculum aligned to OECD/INFE and EU frameworks and benchmarked to PISA, with six strands across four grade bands.", "/financial-literacy"
     ),
   component: Page,
 });
@@ -58,39 +60,6 @@ const research = [
     text: "Financially literate adults are more likely to save, invest and diversify, to pay their credit cards in full, and less likely to become over-indebted.",
     source: "Klapper & Lusardi, 2020",
     href: "https://doi.org/10.1111/fima.12283",
-  },
-];
-
-const stages = [
-  {
-    stage: 1, age: "Ages 6–8", title: "Money and choices",
-    objective: "Understand what money is for and make thoughtful choices between alternatives.",
-    principles: "Money as a medium of exchange; earning and spending; needs versus wants; scarcity and thoughtful choices.",
-    practice: "Use a classroom shop or pocket-money game to choose between alternatives, set a small saving goal and explain a choice.",
-  },
-  {
-    stage: 2, age: "Ages 9–11", title: "Budgeting and saving",
-    objective: "Plan simple budgets and see how everyday spending affects savings goals.",
-    principles: "Income, expenses, simple budgets, delayed gratification, saving for goals, safe digital payments and basic bank-account concepts.",
-    practice: "Plan a monthly allowance and compare prices, identifying how small recurring purchases affect savings.",
-  },
-  {
-    stage: 3, age: "Ages 12–13", title: "Growth and risk",
-    objective: "Recognise how money grows over time and why higher returns carry greater uncertainty.",
-    principles: "Simple versus compound interest, inflation and purchasing power, credit and borrowing costs, return versus risk, and financial scams.",
-    practice: "Compare two savings scenarios using illustrative numbers and discuss why higher promised returns typically involve greater uncertainty.",
-  },
-  {
-    stage: 4, age: "Ages 14–16", title: "Investing fundamentals",
-    objective: "Grasp long-term investing concepts and distinguish investing from speculation.",
-    principles: "Financial markets at a conceptual level; long-term investing, diversification, volatility, opportunity cost, fees and the distinction between investing and speculation.",
-    practice: "Build a hypothetical diversified portfolio and explain its risks without recommending actual securities.",
-  },
-  {
-    stage: 5, age: "Ages 17–18", title: "Planning for independence",
-    objective: "Prepare realistic plans for income, spending, saving and long-term financial wellbeing.",
-    principles: "Education and career choices, income and taxes, emergency funds, debt management, insurance basics, long-term goals and financial wellbeing.",
-    practice: "Prepare a realistic first-job budget and multi-year savings plan, testing alternative income and expense scenarios.",
   },
 ];
 
@@ -305,7 +274,7 @@ function Page() {
       </section>
 
       <TextBlock eyebrow="Objectives" title="Programme objectives">
-        <p className="mt-8 text-muted-foreground">The goal is for students to leave school able to budget, save, borrow responsibly and understand basic investment concepts. Financial literacy is the mission, and financial inclusion is its long-term outcome. Learning follows the five-stage pathway below, from early primary to the final years of secondary school.</p>
+        <p className="mt-8 text-muted-foreground">The goal is for students to leave school able to budget, save, borrow responsibly and understand basic investment concepts. Financial literacy is the mission, and financial inclusion is its long-term outcome. Learning follows the four-stage pathway below, from early primary to the final years of secondary school.</p>
       </TextBlock>
 
       <section className="section bg-secondary">
@@ -316,13 +285,15 @@ function Page() {
               ALFA BLUE is developing a state-of-the-art financial literacy programme that grows with each student from the early primary years to the end of secondary school. It is designed for every student, whatever career path they later choose, because everyone will earn, spend, save, borrow and plan for the future. Each stage builds on the last, using age-appropriate, hands-on and game-based learning adapted to the local country and currency.
             </p>
           </div>
+          <CurriculumFramework />
           <div className="mt-14">
-            <SectionHead eyebrow="Learning framework" title="A Progressive Learning Pathway" intro="Five stages that build knowledge step by step. Age ranges are indicative and subject to pedagogical review; examples are adapted to local country and currency." />
+            <SectionHead eyebrow="Learning framework" title="A Progressive Learning Pathway" intro="Four stages that build knowledge step by step. Age ranges are indicative and subject to pedagogical review; examples are adapted to local country and currency." />
+            <p className="mt-5 text-muted-foreground">Each stage matches one grade band of our Curriculum Framework, and every strand is revisited at a higher level as students progress.</p>
           </div>
-          <ol className="mt-14 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-5">
-            {stages.map((s) => (
+          <ol className="mt-14 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4">
+            {financialStages.map((s) => (
               <li key={s.title} className="flex flex-col bg-card p-7">
-                <span className="eyebrow">Stage {s.stage} · {s.age}</span>
+                <span className="eyebrow">{s.band.grades} · {s.band.ages}</span>
                 <h3 className="mt-3 text-xl">{s.title}</h3>
                 <p className="mt-3 text-sm font-medium">{s.objective}</p>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">Principles</p>

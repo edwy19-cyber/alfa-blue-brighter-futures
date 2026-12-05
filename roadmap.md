@@ -25,3 +25,6 @@
 - [x] Safeguarding policy PDF: full policy (12 sections + 3 annexes) typeset to public/docs/safeguarding-policy.pdf; download button live on /safeguarding.
 - [x] Replace the safeguarding download with the latest uploaded approved PDF, unchanged.
 - [x] Phase 2 SEO: approved wording on AI & Coding, Financial Literacy, Partnerships; structured data; heading order.
+- [x] Financial Literacy: add Curriculum Framework, align pathway to four grade bands, and update the search description.
+- [x] Save the supplied two-page framework summary PDF unchanged at the requested public download path.
+- [ ] Activate framework summary download and request emails: waiting for the Formspree submission link/form ID.

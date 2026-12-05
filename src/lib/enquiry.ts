@@ -29,13 +29,42 @@ export function looksLikeBot(startedAt: number, now = Date.now()) {
  */
 export const FORMSPREE_FORM_ID = "";
 
-export async function sendEnquiry(data: Enquiry): Promise<void> {
-  if (looksLikeBot(data.startedAt)) return; // silently drop
+export const frameworkRequestSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  organisation: z.string().trim().min(2).max(160),
+  email: z.string().trim().email().max(200),
+  privacyConsent: z.literal(true),
+  website: z.string().max(0),
+  startedAt: z.number(),
+});
+
+export async function sendFrameworkRequest(data: z.infer<typeof frameworkRequestSchema>): Promise<void> {
+  const request = frameworkRequestSchema.parse(data);
+  if (looksLikeBot(request.startedAt)) throw new Error("Please wait a moment before submitting");
+  await sendFormspree({
+    _subject: `Curriculum Framework summary request – ${request.organisation}`,
+    _replyto: request.email,
+    Name: request.name,
+    Organisation: request.organisation,
+    email: request.email,
+    Request: "Financial Literacy Curriculum Framework summary",
+    "Privacy consent": "Agreed to processing details to respond to this request",
+  });
+}
+
+async function sendFormspree(payload: Record<string, string>): Promise<void> {
   if (!FORMSPREE_FORM_ID) throw new Error("Formspree form ID not set");
   const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Formspree error ${res.status}`);
+}
+
+export async function sendEnquiry(data: Enquiry): Promise<void> {
+  if (looksLikeBot(data.startedAt)) return; // silently drop
+  await sendFormspree({
       _subject: `Website enquiry: ${data.type} – ${data.organisation}`,
       _replyto: data.email,
       "Enquiry type": data.type,
@@ -44,7 +73,5 @@ export async function sendEnquiry(data: Enquiry): Promise<void> {
       Role: data.role,
       email: data.email,
       Message: data.message,
-    }),
   });
-  if (!res.ok) throw new Error(`Formspree error ${res.status}`);
 }

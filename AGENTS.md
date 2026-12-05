@@ -35,3 +35,5 @@ use the editor.
 - Uploaded policy downloads use Lovable Assets pointers to preserve supplied PDF bytes without adding binaries to the repository.
 - Site images and downloads live as real files under `public/images` and `public/docs`, never as hosted `.asset.json` pointers, so external builds (GitHub/Hostinger) contain every file.
 - Public URLs are canonical with a trailing slash (router `trailingSlash: "always"`, `canonicalUrl()` in site content, Hostinger `.htaccess` single-hop 301s, static `public/sitemap.xml`); keep all four in sync so Google sees one URL per page.
+- Financial curriculum grade bands, stages and framework data share `src/content/financial-framework.ts`; keep them together so the table and pathway cannot drift apart.
+- Framework summary requests reuse the contact form's Formspree transport; enable downloads only when the supplied public PDF and email destination are configured, so no broken download or false delivery confirmation is offered.
