@@ -4,8 +4,6 @@ import { FinancialSectionNav } from "@/components/site/FinancialSectionNav";
 
 const expectedSections = [
   { id: "overview", label: "Overview" },
-  { id: "why", label: "Why it matters" },
-  { id: "inclusion", label: "Inclusion" },
   { id: "framework", label: "Framework" },
   { id: "pisa", label: "PISA" },
   { id: "strands", label: "Strands" },
@@ -30,7 +28,7 @@ beforeEach(() => {
 });
 
 describe("Financial Literacy section navigation", () => {
-  it("lists all nine sections in the requested order", () => {
+  it("lists all seven sections in the requested order", () => {
     render(<FinancialSectionNav />);
     const links = screen
       .getByRole("navigation", { name: "On this page" })
@@ -60,5 +58,34 @@ describe("Financial Literacy section navigation", () => {
     fireEvent.click(framework);
     expect(framework).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("highlights FAQ at the page bottom when its heading cannot reach the sticky bar", () => {
+    const faq = document.createElement("section");
+    faq.id = "faq";
+    document.body.appendChild(faq);
+    vi.spyOn(faq, "getBoundingClientRect").mockReturnValue({
+      top: 400,
+      bottom: 1000,
+      left: 0,
+      right: 1280,
+      width: 1280,
+      height: 600,
+      x: 0,
+      y: 400,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(4000);
+    vi.stubGlobal("innerHeight", 1800);
+    vi.stubGlobal("innerWidth", 1280);
+    vi.stubGlobal("scrollY", 2200);
+    try {
+      render(<FinancialSectionNav />);
+      expect(screen.getByRole("link", { name: "FAQ" })).toHaveAttribute("aria-current", "true");
+    } finally {
+      faq.remove();
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    }
   });
 });

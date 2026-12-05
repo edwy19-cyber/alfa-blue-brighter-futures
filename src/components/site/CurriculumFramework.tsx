@@ -239,7 +239,7 @@ export function CurriculumFramework() {
         <SectionHead
           eyebrow="Curriculum Framework"
           title="A K–12 curriculum built on international standards"
-          intro="Financial Literacy for Life follows the OECD and European Commission frameworks and is benchmarked to the PISA Financial Literacy assessment, so that what students learn can be measured against international results."
+          intro="Financial Literacy for Life follows the OECD and European Commission frameworks and is benchmarked to the OECD's PISA (Programme for International Student Assessment) Financial Literacy assessment, so that what students learn can be measured against international results."
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
@@ -294,9 +294,16 @@ export function CurriculumFramework() {
 
       <section id="pisa" className={`mt-14 bg-muted px-6 py-10 md:px-10 ${sectionScroll}`}>
         <p className="eyebrow">PISA alignment</p>
-        <h3 className="mt-4 text-2xl md:text-3xl">
+        <h2 className="mt-4 text-2xl md:text-3xl">
           Designed and measured on the three PISA dimensions
-        </h3>
+        </h2>
+        <p className="mt-4 text-muted-foreground">
+          <strong>PISA, the Programme for International Student Assessment,</strong> is the OECD's
+          (Organisation for Economic Co-operation and Development) international study of what
+          15-year-olds know and can do, run in more than 80 countries and economies. Its financial
+          literacy assessment is the leading international benchmark for young people's money
+          skills.
+        </p>
         <p className="mt-4 text-muted-foreground">
           PISA looks at <strong>what</strong> students know, <strong>how</strong> they think, and{" "}
           <strong>where</strong> they apply it. Every unit in our programme is mapped to all three.

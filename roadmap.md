@@ -29,3 +29,6 @@
 - [x] Save the supplied two-page framework summary PDF unchanged at the requested public download path.
 - [x] Activate framework summary download and request emails using the supplied Formspree form ID.
 - [x] Redesign only Financial Literacy: sticky section navigation, shorter visual sections, framework illustrations, two new photographs, responsive checks; preserve SEO, Formspree and PDF behavior.
+- [x] Apply revised Financial Literacy brief: remove research and inclusion sections, keep seven navigation links, explain PISA, and verify at 375px, 768px and 1280px.
+- [x] Replace framework summary PDF unchanged with the new supplied two-page document; printed contact details verified visually.
+- [x] Review the latest v2 framework summary PDF and replace the download unchanged; correct printed contact details verified visually.

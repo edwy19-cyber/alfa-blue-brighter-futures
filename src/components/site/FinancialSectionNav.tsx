@@ -4,8 +4,6 @@ import { cn } from "@/lib/utils";
 
 const financialSections = [
   { id: "overview", label: "Overview" },
-  { id: "why", label: "Why it matters" },
-  { id: "inclusion", label: "Inclusion" },
   { id: "framework", label: "Framework" },
   { id: "pisa", label: "PISA" },
   { id: "strands", label: "Strands" },
@@ -43,6 +41,12 @@ export function FinancialSectionNav() {
         const section = document.getElementById(id);
         if (section && section.getBoundingClientRect().top <= offset + 2) current = id;
       });
+      // A tall viewport can reach the page bottom before FAQ reaches the sticky bar.
+      const faq = document.getElementById("faq");
+      if (available > 0 && window.scrollY >= available - 2 && faq) {
+        const bounds = faq.getBoundingClientRect();
+        if (bounds.top < window.innerHeight && bounds.bottom > offset) current = "faq";
+      }
       setActive(current);
     };
     updateScrollState();
