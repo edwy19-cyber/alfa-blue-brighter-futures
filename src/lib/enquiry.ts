@@ -27,7 +27,7 @@ export function looksLikeBot(startedAt: number, now = Date.now()) {
  * enquiry to ReachUs@alfablueme.com and keeps a copy in its online inbox. Sent from
  * the browser because the Hostinger build is static, with no server behind it.
  */
-export const FORMSPREE_FORM_ID = "";
+export const FORMSPREE_FORM_ID = "xyejyeqg";
 
 export const frameworkRequestSchema = z.object({
   name: z.string().trim().min(2).max(120),
