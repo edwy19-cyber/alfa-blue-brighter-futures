@@ -28,3 +28,4 @@
 - [x] Financial Literacy: add Curriculum Framework, align pathway to four grade bands, and update the search description.
 - [x] Save the supplied two-page framework summary PDF unchanged at the requested public download path.
 - [x] Activate framework summary download and request emails using the supplied Formspree form ID.
+- [x] Redesign only Financial Literacy: sticky section navigation, shorter visual sections, framework illustrations, two new photographs, responsive checks; preserve SEO, Formspree and PDF behavior.
