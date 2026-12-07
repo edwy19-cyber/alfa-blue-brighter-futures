@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       "twitter:description": socialDescription,
     };
     const seoTitle = "ALFA BLUE | Digital & Financial Literacy Experts";
-    const seoDescription = "ALFA BLUE develops international partnerships to expand AI, coding, digital and financial literacy education for K–12 students.";
+    const seoDescription = "ALFA BLUE develops international partnerships to expand AI, coding, digital and financial literacy education for K-12 students.";
     return {
       links: head.links,
       meta: head.meta.map((m) => ("title" in m ? { title: seoTitle } : "name" in m && m.name === "description" ? { ...m, content: seoDescription } : m)).map((m) => {

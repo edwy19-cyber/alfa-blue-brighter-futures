@@ -15,7 +15,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
   );
 }
 
-export function SectionHead({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+export function SectionHead({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: string }) {
   return (
     <div className="max-w-3xl">
       <p className="eyebrow">{eyebrow}</p>

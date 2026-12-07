@@ -6,7 +6,7 @@ export const Route = createFileRoute("/ai-coding-literacy")({
   head: () =>
     pageHead(
       "K-12 AI & Coding Literacy Programs",
-      "ALFA BLUE develops K–12 AI, coding and digital literacy education partnerships with schools, NGOs and sponsors to expand learning opportunities.", "/ai-coding-literacy"
+      "ALFA BLUE develops K-12 AI, coding and digital literacy education partnerships with schools, NGOs and sponsors to expand learning opportunities.", "/ai-coding-literacy"
     ),
   component: Page,
 });
@@ -64,7 +64,7 @@ function Page() {
   return (
     <>
       <PageHero eyebrow="Initiative 01" title="AI, computer coding and digital literacy for every student" intro="Digital skills increasingly shape access to opportunity. We help make high-quality learning available to students who would otherwise be left out.">
-        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/75">ALFA BLUE develops AI, coding and digital literacy programme opportunities for K–12 students. We work with international curriculum providers, NGOs, schools and sponsors. Our focus is on communities where access to quality computer science education is limited. Delivery partners and their educators run the programmes locally, and ALFA BLUE designs and coordinates the partnership.</p>
+        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/75">ALFA BLUE develops AI, coding and digital literacy programme opportunities for <span className="whitespace-nowrap">K-12</span> students. We work with international curriculum providers, NGOs, schools and sponsors. Our focus is on communities where access to quality computer science education is limited. Delivery partners and their educators run the programmes locally, and ALFA BLUE designs and coordinates the partnership.</p>
       </PageHero>
 
       <section className="section pb-10 md:pb-14">
@@ -168,7 +168,7 @@ function Page() {
 
       <Faq items={[
         { q: "Does ALFA BLUE teach students directly?", a: "No. Programmes are delivered by NGO and school partners. ALFA BLUE designs and coordinates the partnership." },
-        { q: "Which ages are covered?", a: "K–12, from primary through secondary, with pathways adapted to each age group." },
+        { q: "Which ages are covered?", a: <><span className="whitespace-nowrap">K-12</span>, from primary through secondary, with pathways adapted to each age group.</> },
         { q: "What does a delivery partner need?", a: "Access to devices and internet, educators available for training, and its own safeguarding policy that meets our minimum standards." },
         { q: "How is a programme funded?", a: "Sponsors fund the NGO delivery partner directly. ALFA BLUE does not receive or manage funds." },
         { q: "Can the programme work in our country?", a: "Get in touch. We assess local needs, language and infrastructure before proposing a pathway." },

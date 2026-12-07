@@ -9,7 +9,6 @@ const financialSections = [
   { id: "strands", label: "Strands" },
   { id: "pathway", label: "Pathway" },
   { id: "delivery", label: "Delivery" },
-  { id: "faq", label: "FAQ" },
 ] as const;
 
 function scrollToId(event: MouseEvent<HTMLAnchorElement>, id: string) {
@@ -41,11 +40,11 @@ export function FinancialSectionNav() {
         const section = document.getElementById(id);
         if (section && section.getBoundingClientRect().top <= offset + 2) current = id;
       });
-      // A tall viewport can reach the page bottom before FAQ reaches the sticky bar.
-      const faq = document.getElementById("faq");
+      // A tall viewport can reach the page bottom before the last section reaches the sticky bar.
+      const faq = document.getElementById("delivery");
       if (available > 0 && window.scrollY >= available - 2 && faq) {
         const bounds = faq.getBoundingClientRect();
-        if (bounds.top < window.innerHeight && bounds.bottom > offset) current = "faq";
+        if (bounds.top < window.innerHeight && bounds.bottom > offset) current = "delivery";
       }
       setActive(current);
     };

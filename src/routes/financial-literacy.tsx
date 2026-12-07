@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import financialClassroom from "@/assets/financial-classroom.jpg";
 import literacyStudents from "@/assets/financial-literacy-students.jpg";
-import { CtaBand, InlineLink, PageCta, SectionHead } from "@/components/site/Blocks";
+import { CtaBand, PageCta, SectionHead } from "@/components/site/Blocks";
 import { CurriculumFramework } from "@/components/site/CurriculumFramework";
 import { FinancialSectionNav } from "@/components/site/FinancialSectionNav";
 import { LogoBadgeImage } from "@/components/site/LogoBadgeImage";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/financial-literacy")({
   head: () =>
     pageHead(
       "Youth Financial Literacy Education Programs",
-      "Financial Literacy for Life: a K–12 financial literacy curriculum aligned to OECD/INFE and EU frameworks and benchmarked to PISA, with six strands across four grade bands.",
+      "Financial Literacy for Life: a K-12 financial literacy curriculum aligned to OECD/INFE and EU frameworks and benchmarked to PISA, with six strands across four grade bands.",
       "/financial-literacy",
     ),
   component: Page,
@@ -91,16 +91,26 @@ function Page() {
               Grade 12. The goal: students leave school able to budget, save, borrow responsibly and
               understand basic investing.
             </p>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Curriculum topics">
-              {topics.map((topic) => (
-                <li
-                  key={topic}
-                  className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium"
-                >
-                  {topic}
+            <ol
+              className="relative mt-8 flex flex-col gap-4 md:flex-row md:flex-wrap md:gap-x-0 md:gap-y-6"
+              aria-label="Curriculum topics, in learning order"
+            >
+              {topics.map((topic, index) => (
+                <li key={topic} className="relative flex items-center gap-3 md:basis-1/4 md:flex-col md:gap-2 md:text-center">
+                  {index < topics.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[7px] top-4 h-[calc(100%+1rem)] w-0.5 bg-primary/40 md:left-1/2 md:top-[7px] md:h-0.5 md:w-full"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`relative z-10 size-4 shrink-0 rounded-full border-2 border-primary ${index % 2 === 0 ? "bg-primary" : "bg-brand"}`}
+                  />
+                  <span className="text-sm font-medium text-primary md:px-1">{topic}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
           <LogoBadgeImage
             src={literacyStudents}
@@ -277,42 +287,6 @@ function Page() {
             This is an educational programme. It does not provide personal financial or investment
             advice.
           </p>
-        </div>
-      </section>
-
-      <section id="faq" className={`section border-t border-border ${sectionScroll}`}>
-        <div className="container-x">
-          <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-          <Accordion type="single" collapsible className="mt-10 max-w-3xl border-y border-border">
-            {[
-              {
-                q: "Is this financial advice?",
-                a: "No. It teaches general concepts and decision-making skills.",
-              },
-              {
-                q: "Which ages are covered?",
-                a: "All K–12 stages, with examples adapted to the local country and currency.",
-              },
-              {
-                q: "Who delivers the lessons?",
-                a: "Schools and NGO partners. ALFA BLUE designs and coordinates.",
-              },
-              {
-                q: "How can a company support it?",
-                a: (
-                  <>
-                    By funding an NGO delivery partner directly (
-                    <InlineLink to="/how-sponsorship-works/">How Sponsorship Works</InlineLink>).
-                  </>
-                ),
-              },
-            ].map((item, index) => (
-              <AccordionItem key={item.q} value={`faq-${index}`}>
-                <AccordionTrigger className="text-base font-semibold">{item.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{item.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
         </div>
       </section>
 

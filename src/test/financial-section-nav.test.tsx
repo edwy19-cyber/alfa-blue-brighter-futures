@@ -9,7 +9,6 @@ const expectedSections = [
   { id: "strands", label: "Strands" },
   { id: "pathway", label: "Pathway" },
   { id: "delivery", label: "Delivery" },
-  { id: "faq", label: "FAQ" },
 ];
 
 class IntersectionObserverMock {
@@ -60,9 +59,9 @@ describe("Financial Literacy section navigation", () => {
     expect(screen.getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current");
   });
 
-  it("highlights FAQ at the page bottom when its heading cannot reach the sticky bar", () => {
+  it("highlights Delivery at the page bottom when its heading cannot reach the sticky bar", () => {
     const faq = document.createElement("section");
-    faq.id = "faq";
+    faq.id = "delivery";
     document.body.appendChild(faq);
     vi.spyOn(faq, "getBoundingClientRect").mockReturnValue({
       top: 400,
@@ -81,7 +80,7 @@ describe("Financial Literacy section navigation", () => {
     vi.stubGlobal("scrollY", 2200);
     try {
       render(<FinancialSectionNav />);
-      expect(screen.getByRole("link", { name: "FAQ" })).toHaveAttribute("aria-current", "true");
+      expect(screen.getByRole("link", { name: "Delivery" })).toHaveAttribute("aria-current", "true");
     } finally {
       faq.remove();
       vi.restoreAllMocks();

@@ -15,7 +15,6 @@ import {
   Smartphone,
   Sprout,
   Target,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHead } from "@/components/site/Blocks";
@@ -51,7 +50,6 @@ import {
 import { FORMSPREE_FORM_ID, frameworkRequestSchema, sendFrameworkRequest } from "@/lib/enquiry";
 
 const sectionScroll = "scroll-mt-44 md:scroll-mt-52";
-const referenceIcons = [BookOpen, Users, Target] as const;
 const pisaIcons = [BookOpen, Cog, Home] as const;
 const pisaIconStyles = [
   "bg-primary text-primary-foreground",
@@ -238,21 +236,9 @@ export function CurriculumFramework() {
         <span id="curriculum-framework" className={`block ${sectionScroll}`} aria-hidden="true" />
         <SectionHead
           eyebrow="Curriculum Framework"
-          title="A K–12 curriculum built on international standards"
+          title={<>Our <span className="whitespace-nowrap">K-12</span> curriculum, built on international standards</>}
           intro="Financial Literacy for Life follows the OECD and European Commission frameworks and is benchmarked to the OECD's PISA (Programme for International Student Assessment) Financial Literacy assessment, so that what students learn can be measured against international results."
         />
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
-          {[
-            { number: 3, label: "reference frameworks" },
-            { number: 6, label: "curriculum strands" },
-            { number: 4, label: "grade bands, K–12" },
-          ].map((item) => (
-            <div key={item.label} className="border-l-2 border-accent pl-5">
-              <p className="font-display text-4xl text-primary">{item.number}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{item.label}</p>
-            </div>
-          ))}
-        </div>
         <div className="mt-14">
           <p className="eyebrow">Reference frameworks</p>
           <h3 className="mt-4 text-2xl md:text-3xl">
@@ -263,17 +249,26 @@ export function CurriculumFramework() {
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {referenceFrameworks.map((item, index) => {
-              const Icon = referenceIcons[index] ?? BookOpen;
               return (
                 <Card
                   key={item.title}
                   className={`flex flex-col rounded-sm p-6 shadow-none ${item.benchmark ? "border-accent bg-muted" : "bg-card"}`}
                 >
-                  <span
-                    className={`flex size-12 items-center justify-center rounded-sm ${item.benchmark ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="self-start rounded-sm bg-background p-1"
                   >
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
+                    <img
+                      src={item.logo}
+                      alt={item.logoAlt}
+                      width={item.logoWidth}
+                      height={item.logoHeight}
+                      loading="lazy"
+                      className="h-12 w-auto object-contain"
+                    />
+                  </a>
                   <div className="mt-5 flex flex-wrap items-center gap-2">
                     <p className="text-xs font-semibold text-muted-foreground">{item.label}</p>
                     {item.benchmark && (
@@ -282,7 +277,11 @@ export function CurriculumFramework() {
                       </Badge>
                     )}
                   </div>
-                  <h4 className="mt-4 font-display text-xl font-medium">{item.title}</h4>
+                  <h4 className="mt-4 font-display text-xl font-medium">
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+                      {item.title}
+                    </a>
+                  </h4>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                   <p className="mt-auto pt-6 text-sm font-semibold text-primary">{item.role}</p>
                 </Card>
@@ -314,12 +313,12 @@ export function CurriculumFramework() {
             return (
               <div key={item.title} className="flex min-w-0 flex-col">
                 <span
-                  className={`flex size-12 items-center justify-center rounded-sm ${pisaIconStyles[index] ?? pisaIconStyles[0]}`}
+                  className={`mx-auto flex size-12 items-center justify-center rounded-sm ${pisaIconStyles[index] ?? pisaIconStyles[0]}`}
                 >
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
-                <h4 className="mt-4 font-display text-xl font-medium">{item.title}</h4>
-                <p className="mt-2 text-sm font-semibold text-primary">{item.label}</p>
+                <h4 className="mt-4 text-center font-display text-xl font-medium">{item.title}</h4>
+                <p className="mt-2 text-center text-sm font-semibold text-primary">{item.label}</p>
                 <ul className="mt-5 grid flex-1 auto-rows-fr gap-2">
                   {item.items.map((text) => (
                     <li key={text} className="rounded-sm border border-border bg-card p-3 text-sm">
