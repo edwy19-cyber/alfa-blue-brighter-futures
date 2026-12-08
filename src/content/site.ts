@@ -16,7 +16,7 @@ export const REGISTERED_ADDRESS = ["16192 Coastal Highway", "Lewes, Delaware 199
 export const EGYPT_OFFICE_ADDRESS = ["46 A.R. Sanhoury Street", "Nasr City", "Cairo | Egypt."] as const;
 
 const SHARE_ORIGIN = "https://alfablueme.com";
-const SHARE_IMAGE = `${SHARE_ORIGIN}/og-share-v3.png`;
+const SHARE_IMAGE = `${SHARE_ORIGIN}/og-share-v4.png`;
 
 /** Canonical public URL: https, no www, always a trailing slash. */
 export function canonicalUrl(path = "/") {
@@ -97,8 +97,8 @@ export function pageHead(title: string, description: string, path = "/") {
       { property: "og:url", content: canonicalUrl(path) },
       { property: "og:site_name", content: "ALFA BLUE" },
       { property: "og:image", content: SHARE_IMAGE },
-      { property: "og:image:width", content: "900" },
-      { property: "og:image:height", content: "900" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "627" },
       { property: "og:image:alt", content: "ALFA BLUE logo" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: full },
