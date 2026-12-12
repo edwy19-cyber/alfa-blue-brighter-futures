@@ -19,7 +19,7 @@ const people = [
     role: "Founder and Managing Partner",
     bio: "Ahmed Edwy is a senior executive and entrepreneur with over 25 years of experience spanning corporate banking, financial services and strategic business development. As Founder and Managing Partner of ALFA BLUE, he applies his financial background and entrepreneurial perspective to expanding international partnerships in digital education and practical financial literacy for young people.",
     linkedin: "https://www.linkedin.com/in/ahmed-edwy-76695529/",
-    photo: "/images/ahmed-edwy-portrait.jpg",
+    photo: "/images/ahmed-edwy-office-portrait.jpg",
   },
 ];
 
@@ -67,7 +67,7 @@ function Page() {
                   <p className="eyebrow mt-1">{p.role}</p>
                   <p className="mt-4 text-sm text-muted-foreground">{p.bio}</p>
                   <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`} className="mt-5 inline-block rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                    <img src="/images/linkedin-icon.png" alt="" width={32} height={32} className="h-8 w-auto" />
+                    <img src="/images/linkedin-logo.png" alt="" width={32} height={32} className="h-8 w-auto" />
                   </a>
                 </div>
               </article>
