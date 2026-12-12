@@ -1,0 +1,1 @@
+var e=`/assets/financial-classroom-EUC3CsZV.jpg`;export{e as t};
